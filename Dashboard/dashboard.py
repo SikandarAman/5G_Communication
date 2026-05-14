@@ -4,18 +4,15 @@ import time
 import pandas as pd
 import plotly.graph_objects as go
 
-# ─────────────────────────────────────────────
 # PAGE CONFIG
-# ─────────────────────────────────────────────
 st.set_page_config(
     page_title="Sensor Dashboard",
     page_icon="🌱",
     layout="wide",
 )
 
-# ─────────────────────────────────────────────
-# CUSTOM CSS  – dark industrial theme
-# ─────────────────────────────────────────────
+
+# CSS
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;600;800&display=swap');
@@ -123,16 +120,12 @@ div[data-testid="stSlider"] > div { color: #4fc3f7; }
 </style>
 """, unsafe_allow_html=True)
 
-# ─────────────────────────────────────────────
 # TDS THRESHOLDS
-# ─────────────────────────────────────────────
 TDS_VERY_GOOD = 300
 TDS_GOOD      = 600
 TDS_POOR      = 900
 
-# ─────────────────────────────────────────────
 # SIDEBAR
-# ─────────────────────────────────────────────
 st.sidebar.markdown("## ⚙️ Connection")
 arduino_port = st.sidebar.text_input("Arduino Port", "COM8")
 baud_rate    = st.sidebar.number_input("Baud Rate", value=9600, step=100)
@@ -152,17 +145,13 @@ humidity = st.sidebar.slider(
     help="Display only – does not affect TDS"
 )
 
-# ─────────────────────────────────────────────
 # SESSION STATE
-# ─────────────────────────────────────────────
 if 'sensor_data' not in st.session_state:
     st.session_state['sensor_data'] = pd.DataFrame(
         columns=['Time', 'TDS', 'Adjusted TDS']
     )
 
-# ─────────────────────────────────────────────
-# HEADER
-# ─────────────────────────────────────────────
+# Header
 st.markdown(
     "<h1 style='margin-bottom:4px'>🌱 Real-Time Sensor Dashboard</h1>"
     "<p style='color:#5a6a8a;font-family:Share Tech Mono,monospace;font-size:0.8rem;'>"
@@ -171,9 +160,7 @@ st.markdown(
 )
 st.markdown("---")
 
-# ─────────────────────────────────────────────
-# TOP METRICS ROW
-# ─────────────────────────────────────────────
+# Metrics Row
 col_t, col_h, col_l = st.columns([1, 1, 1])
 
 with col_t:
@@ -219,9 +206,7 @@ render_static_metrics(temperature, humidity)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# ─────────────────────────────────────────────
 # CHART PLACEHOLDERS
-# ─────────────────────────────────────────────
 chart_col1, chart_col2 = st.columns(2)
 
 with chart_col1:
@@ -235,9 +220,7 @@ with chart_col2:
 st.markdown("<br>", unsafe_allow_html=True)
 alert_box = st.empty()
 
-# ─────────────────────────────────────────────
 # CHART BUILDER
-# ─────────────────────────────────────────────
 def build_chart(df, y_col, title, line_color="#4fc3f7"):
     fig = go.Figure()
 
